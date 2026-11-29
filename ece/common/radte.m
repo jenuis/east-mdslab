@@ -84,7 +84,11 @@ classdef (Abstract) radte < mdsbase
         end
         
         function [te_slice, err_slice] = slice(self, time_range)
-            ind_rng = timerngind(self.time, time_range);
+            if self.time == time_range
+                ind_rng = [1 1];
+            else
+                ind_rng = timerngind(self.time, time_range);
+            end
             te_slice = [];
             err_slice = [];
             if ~isempty(self.te)

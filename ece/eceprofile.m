@@ -16,7 +16,7 @@
 %       ecetype
 %       radius
 %       z
-%       psinorm
+%       psi_norm
 %       time
 %       te
 %       err
@@ -29,7 +29,9 @@ classdef eceprofile < radte
     properties
         radius
         z
-        psinorm
+        psi
+        psi_norm
+        rho_tor_norm
         channelno
     end
     
@@ -222,8 +224,14 @@ classdef eceprofile < radte
             if ~isempty(self.z)
                 self.z = self.z(sort_ind);
             end
-            if ~isempty(self.psinorm)
-                self.psinorm = self.psinorm(sort_ind);
+            if ~isempty(self.psi)
+                self.psi = self.psi_norm(sort_ind);
+            end
+            if ~isempty(self.psi_norm)
+                self.psi_norm = self.psi_norm(sort_ind);
+            end
+            if ~isempty(self.rho_tor_norm)
+                self.rho_tor_norm = self.psi_norm(sort_ind);
             end
             if ~isempty(self.te)
                 self.te = self.te(sort_ind, :);
