@@ -145,6 +145,16 @@ classdef signal < mds & mdsbase
         end
     end
     
+    %% static methods
+    methods(Static)
+        function [fs, dt] = cal_sampling_rate(time)
+            time_diff = diff(time);
+            assert(abs(sum(diff(time_diff)))<=time_diff(1)*1e-3, 'time not uniform!');
+            dt = mean(time_diff);
+            fs = 1/dt;
+        end
+    end
+    
     %% signal public methods
     methods
         function self = signal(shotno, tree_name, node_name, varargin)
@@ -219,6 +229,9 @@ classdef signal < mds & mdsbase
                 end
                 ind_rng = timerngind(self.time, time_range);
                 self.time = self.time(ind_rng(1):ind_rng(2));
+                if ~isa(self.time,'double')
+                    self.time = double(self.time);
+                end
                 self.timesliceindex = ind_rng;
             end
         end
@@ -251,9 +264,13 @@ classdef signal < mds & mdsbase
             slice_str = [slice_str,...
                 num2str(ind_rng(1)-1), ':',...
                 num2str(ind_rng(2)-1),']'];
+            self.data = zeros(ind_rng(2)-ind_rng(1)+1,1);
             % read data
             tdi_exp = ['data(\', self.nodename, ')',slice_str];
             self.data = self.mdsread(tdi_exp, self.disp_option);
+            if ~isa(self.data,'double')
+                self.data = double(self.data);
+            end
             % transpose data if necessary
             if size(self.data, 2) == 1 &&...
                     ndims(self.data) == 2 &&...
@@ -448,10 +465,7 @@ classdef signal < mds & mdsbase
         end
         
         function [fs, dt] = getfs(self)
-            time_diff = diff(self.time);
-            assert(abs(sum(diff(time_diff)))<=time_diff(1)*1e-3, 'time not uniform!');
-            dt = mean(time_diff);
-            fs = 1/dt;
+            [fs, dt] = self.cal_sampling_rate(self.time);
         end
     end
 end

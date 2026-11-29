@@ -57,7 +57,7 @@ classdef spec2prof < mdsbase
             if isempty(shot_para.rbdry) || ~isa(shot_para.rbdry, 'signal')...
                     || isempty(shot_para.rbdry.data)
                 if isempty(self.rmax) || isempty(self.rmin)
-                    warning('Set parameters error using efit, Not using default value instead!');
+                    warning('Set parameters error using efit, Now using default value instead!');
                     self.rmax = self.MajorRadius + self.MinorRadius;
                     self.rmin = self.MajorRadius - self.MinorRadius;
                 end
